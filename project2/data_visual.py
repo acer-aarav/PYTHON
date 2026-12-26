@@ -12,8 +12,3 @@ plt.ylabel('Number of users')
 plt.title('User count by country')
 plt.legend()
 plt.show()
-
-
-
-
-

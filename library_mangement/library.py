@@ -1,5 +1,5 @@
-from project.library_mangement.book import book
-from project.library_mangement.student import student
+from book import book
+from student import student
 
 
 class library:

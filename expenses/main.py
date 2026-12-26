@@ -1,6 +1,6 @@
-from project.expenses.transaction import transaction
-from project.expenses.finance import Finance
-from project.expenses.store import store
+from expenses.transaction import transaction
+from expenses.finance import Finance
+from expenses.store import store
 t1 = transaction("food",200,"upi","4-5-2026")
 t2 = transaction("travel",400,"cash","8-5-2026")
 t3 = transaction("hotel",800,"cash","12-6-2026")

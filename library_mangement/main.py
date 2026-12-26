@@ -1,6 +1,6 @@
-from project.library_mangement.book import book
-from project.library_mangement.student import student
-from project.library_mangement.library import library
+from book import book
+from student import student
+from library import library
 
 library=library()
 book1 = book(745,'ramwalk','AARAV',24)
