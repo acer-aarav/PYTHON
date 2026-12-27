@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 import psutil
 import pyttsx3
@@ -5,6 +6,13 @@ import datetime
 import speech_recognition as sr
 import wikipedia
 import webbrowser   
+import ctypes as ct
+import screen_brightness_control as sbc
+import re
+import pyautogui
+import pyjokes
+import cv2
+import time
 
 engine = pyttsx3.init('sapi5')  # Initialize TTS engine
 
@@ -29,6 +37,42 @@ def wishMe():
         speak("Good Evening!")
     speak(" I am jarvis .please tell me how may i help you")
 
+def take_screenshot():
+    filename = f"screenshot_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+    pyautogui.screenshot(filename)
+    speak("screenshot saved.")
+
+def take_photo():
+    cap = cv2.VideoCapture(0)
+    time.sleep(1)  # Camera ko ready hone ka 1 second do
+    for _ in range(10):  # Shuru ke black/dark frames skip karo
+        cap.read()
+    ret ,  frame = cap.read()
+
+    if ret:
+        filename = f"photo_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+        cv2.imwrite(filename, frame)    
+        print(f"photo saved{filename}")
+        speak("photo capture and saved")
+    cap.release()    
+
+def lockscreen():
+    speak("locking screen ")
+    ct.windll.user32.LockWorkStation()
+
+def tell_jokes():
+    joke = pyjokes.get_joke()
+    print("joke :",joke)
+    speak(joke)    
+
+def set_brightness(level):
+    try:
+        sbc.set_brightness(level)
+        print(f"setting brightness {level}%")
+        speak(f" brightness set to {level}.percent")
+    except Exception as error:
+        print(f"Unable to set brightness: {error}")
+        speak("Sorry, I could not set the brightness.")
 
 def system_status():
     cpu = psutil.cpu_percent(interval=1)
@@ -126,6 +170,25 @@ if __name__ == "__main__":
             system_status()
         elif "open" in query:
             open_app(query)
+        elif"screenshot" in query:
+            take_screenshot()  
+        elif"lock screen" in query:
+            lockscreen()      
+        elif"increase brightness" in query:
+            current = sbc.get_brightness()[0]
+            new_level = min(100,current+20)
+            set_brightness(new_level)
+
+        elif"decrease brightness" in query:
+            current = sbc.get_brightness()[0]
+            new_level = max(0,current-20)
+            set_brightness(new_level)  
+
+        elif"joke" in query:
+            tell_jokes()
+
+        elif"photo" in query:
+            take_photo()    
 
         elif 'exit' in query:
             speak("Goodbye sir . shutting down jarvis")
