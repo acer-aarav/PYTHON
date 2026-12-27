@@ -42,9 +42,9 @@ def take_screenshot():
     pyautogui.screenshot(filename)
     speak("screenshot saved.")
 
-def take_photo():
+'''def take_photo():
     cap = cv2.VideoCapture(0)
-    time.sleep(1)  # Camera ko ready hone ka 1 second do
+    time.sleep(5)  # Camera ko ready hone ka 1 second do
     for _ in range(10):  # Shuru ke black/dark frames skip karo
         cap.read()
     ret ,  frame = cap.read()
@@ -55,7 +55,7 @@ def take_photo():
         print(f"photo saved{filename}")
         speak("photo capture and saved")
     cap.release()    
-
+'''
 def lockscreen():
     speak("locking screen ")
     ct.windll.user32.LockWorkStation()
@@ -187,9 +187,7 @@ if __name__ == "__main__":
         elif"joke" in query:
             tell_jokes()
 
-        elif"photo" in query:
-            take_photo()    
-
+        
         elif 'exit' in query:
             speak("Goodbye sir . shutting down jarvis")
             break                                    
